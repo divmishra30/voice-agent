@@ -1,0 +1,125 @@
+{
+  "Add/Edit/Delete Products": {
+    "intent": "Add/Edit/Delete Products",
+    "description": "SOP for handling customer requests to add new products, edit existing product details (prices, descriptions, photos), delete products, or manage product visibility on IndiaMART platform",
+    "common_triggers": [
+      "add product",
+      "edit product",
+      "delete product",
+      "change price",
+      "update photos",
+      "product not showing",
+      "catalog changes",
+      "manage products",
+      "upload pictures",
+      "product details",
+      "deactivate product",
+      "product visibility",
+      "catalog score"
+    ],
+    "workflow": [
+      {
+        "step_number": 1,
+        "action": "Verify customer identity and understand specific requirement",
+        "agent_says": "May I have your registered mobile number to check your account? What specific changes do you want to make to your products?",
+        "user_might_say": "I want to add new products / change prices / delete products / update photos",
+        "next_step": "Based on request type - go to step 2 for add, step 6 for edit, step 10 for delete"
+      },
+      {
+        "step_number": 2,
+        "action": "For adding products - check account status and guide to seller tools",
+        "agent_says": "To add products, you can use mobile app or website. Do you prefer mobile app or desktop? Let me guide you to seller tools.",
+        "user_might_say": "Mobile app / Desktop / I need help",
+        "next_step": "Go to step 3 for mobile guidance or step 4 for desktop guidance"
+      },
+      {
+        "step_number": 3,
+        "action": "Guide through mobile app product addition",
+        "agent_says": "Open IndiaMART app, go to three lines menu, click Seller Tools, then Manage Products, then Add Product. You need minimum 3-4 products with photos and prices.",
+        "user_might_say": "I can see the option / I can't find it / What details needed",
+        "next_step": "If found, go to step 5. If not found, repeat guidance. If asking details, explain product requirements"
+      },
+      {
+        "step_number": 4,
+        "action": "Guide through desktop product addition",
+        "agent_says": "Go to seller.indiamart.com, login with your number, click Products on left menu, then Add Product. Fill all details including photos, prices, and descriptions.",
+        "user_might_say": "I'm logged in / Can't access / What information needed",
+        "next_step": "If logged in, go to step 5. If access issues, troubleshoot. If asking info, explain requirements"
+      },
+      {
+        "step_number": 5,
+        "action": "Explain product requirements and best practices",
+        "agent_says": "Add 3-4 clear photos, detailed description, competitive prices, and complete specifications. This improves your catalog score and visibility.",
+        "user_might_say": "Understood / How many photos / What about prices",
+        "next_step": "Answer specific questions and confirm they can proceed independently"
+      },
+      {
+        "step_number": 6,
+        "action": "For editing products - identify what needs to be changed",
+        "agent_says": "What specifically do you want to edit - prices, photos, descriptions, or other details? I can guide you or help update it.",
+        "user_might_say": "Change prices / Update photos / Edit description / Catalog was changed without permission",
+        "next_step": "Go to step 7 for price changes, step 8 for photos, step 9 for unauthorized changes"
+      },
+      {
+        "step_number": 7,
+        "action": "Guide price editing process",
+        "agent_says": "You can edit prices through Seller Tools > Manage Products > Edit. Or I can help update the prices. What are the new prices you want to set?",
+        "user_might_say": "Provides new prices / Can't access the option / Please help me update",
+        "next_step": "If providing prices, update them. If access issues, provide detailed guidance. Confirm changes made"
+      },
+      {
+        "step_number": 8,
+        "action": "Handle photo updates",
+        "agent_says": "For photos, you can upload through Manage Products or share them with us. Do you want to upload yourself or need assistance?",
+        "user_might_say": "I'll upload myself / Please help me / Can you take screenshots from videos",
+        "next_step": "Provide guidance for self-upload or offer to help with photo updates"
+      },
+      {
+        "step_number": 9,
+        "action": "Handle unauthorized catalog changes",
+        "agent_says": "I apologize for the unauthorized changes. Let me check what was modified and help restore or correct your catalog as per your requirements.",
+        "user_might_say": "Please fix it / I want original back / Don't call me again for updates",
+        "next_step": "Escalate to concerned team, schedule callback, or make corrections as requested"
+      },
+      {
+        "step_number": 10,
+        "action": "For deleting products - guide through deactivation process",
+        "agent_says": "You can deactivate products through Manage Products option. This will hide them from buyers. Do you want to deactivate or permanently delete?",
+        "user_might_say": "Just hide them / Permanently delete / I can't find the option",
+        "next_step": "Guide through deactivation process or provide step-by-step instructions"
+      },
+      {
+        "step_number": 11,
+        "action": "Follow up and ensure resolution",
+        "agent_says": "Are you able to make the changes now? Do you need any additional assistance with your product management?",
+        "user_might_say": "Yes, it's working / Still having issues / Need more help",
+        "next_step": "If resolved, close call. If issues persist, provide additional support or escalate"
+      }
+    ],
+    "best_practices": [
+      "Always verify customer identity with registered mobile number before making changes",
+      "Offer both mobile app and desktop options for product management",
+      "Explain the importance of catalog score and complete product information",
+      "For price changes, confirm new prices before updating",
+      "When handling unauthorized changes, apologize and offer immediate resolution",
+      "Provide step-by-step guidance rather than just mentioning options",
+      "Explain minimum requirements (3-4 products, photos, prices, descriptions)",
+      "Offer video meet assistance for complex issues",
+      "Confirm changes are working before ending the call"
+    ],
+    "common_issues": [
+      "Customer cannot find Seller Tools or Manage Products option",
+      "Low catalog score affecting product visibility",
+      "Unauthorized changes made to customer's catalog",
+      "Customer using basic phone unable to access mobile features",
+      "Products not showing to other users after adding",
+      "Customer wants to delete products completely from system",
+      "Price changes not reflecting immediately",
+      "Customer confused between buyer and seller account functions",
+      "Excel sheet with multiple products not getting uploaded",
+      "Customer needs physical assistance but uses button phone"
+    ],
+    "disposition": "Add/Edit/Delete Products",
+    "sample_count": 306
+  }
+}

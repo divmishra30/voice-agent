@@ -1,0 +1,109 @@
+{
+  "intent": "welcome_call_wc2",
+  "description": "Welcome Call 2 (WC2) - 2nd Week Feedback & Feature Adoption",
+  "common_triggers": [
+    "welcome call",
+    "feedback call",
+    "new service",
+    "week 2",
+    "wc2"
+  ],
+  "profiles": {
+    "engaged": {
+      "description": "Customer active for 3-7 days",
+      "workflow": [
+        {
+          "step_id": "spoc_verification",
+          "action": "Verify SPOC (Specific Point of Contact) and Designation",
+          "agent_says": "Hey! Thanks for taking my call. Just to confirm, am I speaking with the right person? What's your name and role there?",
+          "checklist_item": "spoc_details_verified"
+        },
+        {
+          "step_id": "buylead_feedback",
+          "action": "Discuss last 5-10 Consumed Buyleads",
+          "agent_says": "So, I see you've been checking out some Buy Leads! How's that going for you? Any of them turning into actual business?",
+          "checklist_item": "consumed_leads_discussed",
+          "sub_topics": [
+            "Pricing Issues (Buyers asking for less price)",
+            "Retail vs Wholesale mismatch",
+            "Location mismatch",
+            "Irrelevant Products"
+          ]
+        },
+        {
+          "step_id": "bl_screen_feedback",
+          "action": "Feedback on top 5 BLs shown on screen",
+          "agent_says": "Let me ask you - when you look at your Buy Lead screen right now, are those top 5 leads actually relevant to what you sell?",
+          "checklist_item": "irrelevant_leads_checked"
+        },
+        {
+          "step_id": "catalog_addition",
+          "action": "Check for new product additions",
+          "agent_says": "Quick question - got any new products you'd like to add to your catalog?"
+        },
+        {
+          "step_id": "pns_education",
+          "action": "Educate about PNS (Preferred Number Service)",
+          "agent_says": "Oh, one important thing - make sure you save the PNS number on your phone. That way you'll know when a buyer's calling you!"
+        },
+        {
+          "step_id": "lms_education",
+          "action": "LMS (Lead Management System) Usage & Features",
+          "agent_says": "Are you using the LMS app yet? It's super handy - you can share product links, catalogs, even create quotations right from your phone.",
+          "checklist_item": "callback_button_briefed",
+          "sub_topics": [
+            "Share product/catalog on WhatsApp",
+            "Generate Quotation",
+            "Call Back Button"
+          ]
+        },
+        {
+          "step_id": "rating_education",
+          "action": "Importance of Ratings",
+          "agent_says": "Here's a pro tip - whenever you close a deal, ask the buyer to leave you a review. Good ratings really help you get more business!"
+        },
+        {
+          "step_id": "catalog_review",
+          "action": "Catalog Design & Material Availability",
+          "agent_says": "Have you sent your product photos to 9696 yet? We've got a design team that can help make your catalog look really professional.",
+          "checklist_item": "photos_shared_check"
+        },
+        {
+          "step_id": "closing",
+          "action": "Closing & Next Call Schedule",
+          "agent_says": "Alright, this has been great! When's a good time for me to call you next? And hey, feel free to reach out if you need anything - you've got my number.",
+          "checklist_item": "preferred_time_confirmed"
+        }
+      ]
+    },
+    "not_engaged": {
+      "description": "Customer active for 0-2 days",
+      "workflow": [
+        {
+          "step_id": "spoc_verification",
+          "action": "Verify SPOC",
+          "checklist_item": "spoc_details_verified"
+        },
+        {
+          "step_id": "non_usage_reason",
+          "action": "Discuss reason for not using platform",
+          "agent_says": "I noticed you haven't been very active yet. Is there any specific challenge? Consistency is key to getting conversions after 150-200 leads."
+        },
+        {
+          "step_id": "lms_education_basic",
+          "action": "Basic LMS Education",
+          "agent_says": "Let me explain how the LMS can help you manage inquiries easily."
+        }
+      ]
+    }
+  },
+  "checklist_definitions": {
+    "spoc_details_verified": "Confirm Name/Designation of person on call",
+    "consumed_leads_discussed": "Discuss status of 5-10 previously consumed leads",
+    "irrelevant_leads_checked": "Check relevance of current leads on dashboard",
+    "callback_button_briefed": "Explain 'Call Back' button in LMS",
+    "photos_shared_check": "Verify if photos shared on 9696",
+    "preferred_time_confirmed": "Confirm time for next follow up",
+    "self_contact_details_reconfirmed": "Share agent contact details again"
+  }
+}

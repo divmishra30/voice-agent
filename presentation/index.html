@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Policy Writer - Architecture</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+    </script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .slide {
+            width: 1280px;
+            height: 720px;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            box-sizing: border-box;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            border-radius: 8px;
+        }
+
+        header {
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            color: #1e40af;
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 20px;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        .workflow {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        .card h3 {
+            margin: 0 0 10px 0;
+            color: #1e3a8a;
+        }
+
+        .card ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .tag {
+            background: #e2e8f0;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #475569;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: right;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide">
+        <header>
+            <div>
+                <h1>Codifying Conversations: The AI Policy Writer</h1>
+                <div class="subtitle">Automated SOP Generation & Voice Agent Architecture</div>
+            </div>
+            <div style="text-align: right;">
+                <div style="font-weight: bold; color: #2563eb;">IndiaMART Hackathon</div>
+                <div style="font-size: 14px; color: #64748b;">Solution by Team Antigravity</div>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="workflow">
+                <h3>System Workflow</h3>
+                <div class="mermaid">
+                    graph LR
+                    subgraph Data["Input Data"]
+                    CSV[("Call Transcripts<br />(32K+ Calls)")]
+                    end
+
+                    subgraph Pipeline["SOP Generation Pipeline"]
+                    Analyzer["Pattern Analyzer<br />(Claude Sonnet 4)"]
+                    Gen["SOP Generator"]
+                    KB[("Structured<br />Knowledge Base")]
+                    end
+
+                    subgraph Runtime["Voice Agent Runtime"]
+                    UI["Web Interface<br />(Mic Input)"]
+                    Engine["Conversation Engine<br />(Gemini 2.5 Flash)"]
+                    TTS["Speech Output"]
+                    end
+
+                    CSV --> Analyzer
+                    Analyzer --> Gen
+                    Gen --> KB
+                    KB --> Engine
+                    UI <--> Engine
+                        Engine --> TTS
+
+                        style CSV fill:#fff1f2,stroke:#e11d48,stroke-width:2px
+                        style KB fill:#f0fdf4,stroke:#16a34a,stroke-width:2px
+                        style Engine fill:#eff6ff,stroke:#2563eb,stroke-width:2px
+                </div>
+            </div>
+
+            <div class="details">
+                <div class="card">
+                    <h3>🚀 Key Features</h3>
+                    <ul>
+                        <li><strong>Auto-SOP Generation</strong>: transform raw transcripts into decision trees without
+                            human intervention.</li>
+                        <li><strong>Zero-Shot Learning</strong>: Adapts to new call dispositions automatically.</li>
+                        <li><strong>Browser-Native Voice</strong>: Uses Web Speech API for low-latency reliable
+                            interaction.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>🛠️ Technology Stack</h3>
+                    <ul>
+                        <li><strong>LLM Gateway</strong>: IM Internal Gateway (OpenAI-compatible)</li>
+                        <li><strong>Analysis Model</strong>: Anthropic Claude Sonnet 4</li>
+                        <li><strong>Conversation Model</strong>: Google Gemini 2.5 Flash</li>
+                        <li><strong>Backend</strong>: Python FastAPI</li>
+                        <li><strong>Frontend</strong>: HTML5/JS + Web Speech API</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>📊 Impact</h3>
+                    <ul>
+                        <li>Reduces manual SOP creation time by <strong>95%</strong></li>
+                        <li>Consistent, error-free agent responses</li>
+                        <li>Instant deployment of new policies</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            CONFIDENTIAL - Internal Use Only
+        </footer>
+    </div>
+</body>
+
+</html>

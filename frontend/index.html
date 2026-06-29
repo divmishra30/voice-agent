@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndiaMART Voice Agent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Left Section: Animated Circle -->
+        <div class="left-section">
+            <div class="voice-visualizer" id="voiceVisualizer">
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+            </div>
+            <div class="status-text" id="statusText">Ready to Start</div>
+
+            <div class="control-wrapper" style="margin-top: 60px;">
+                <button class="control-button" id="controlButton">
+                    <span class="button-text">Start</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Section: Chat Window -->
+        <div class="right-section">
+            <div class="chat-header">
+                <h2>Voice Conversation</h2>
+                <div class="language-selector">
+                    <select id="languageSelect" class="lang-select">
+                        <option value="en-US" selected>English</option>
+                        <option value="hi-IN">Hindi (हिंदी)</option>
+                    </select>
+                </div>
+                <div class="checklist-toggle" id="checklistToggle">
+                    <span>📋 Checklist</span>
+                </div>
+            </div>
+
+            <div class="chat-container">
+                <!-- Chat Messages -->
+                <div class="messages" id="messages">
+                    <div class="message agent-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <p>Hello! Click "Start" to begin the Welcome Call.</p>
+                            <span class="message-time">Just now</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checklist Sidebar (Hidden by default) -->
+                <div class="checklist-sidebar" id="checklistSidebar">
+                    <h3>Call Checklist</h3>
+                    <div id="checklist-items">
+                        <div style="opacity: 0.6;">Waiting for call...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Export Chat Button (Hidden until end) -->
+        <button id="exportButton" class="export-button" style="display: none;">
+            📥 Export Chat
+        </button>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
